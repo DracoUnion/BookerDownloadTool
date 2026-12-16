@@ -324,16 +324,17 @@ def render_prompt(prompt: str, **kw):
 ext_code_block = lambda s: re.search(r'```\w*([\s\S]+)```', s).group(1)
 ext_cont_block = lambda s: re.search(r'\[content\]([\s\S]+)\[/content\]', s).group(1)
 
-def json_dump_model(obj) -> str:
-    """将对象（含 pydantic 模型/列表）序列化为 JSON 字符串。"""
+def _to_serializable(obj):
+    """将对象（含 pydantic 模型/嵌套列表）递归转换为可 JSON/YAML 序列化的数据。"""
     if isinstance(obj, BaseModel):
-        obj = obj.model_dump()
-    elif isinstance(obj, list):
-        obj = [
-            it.dict() if isinstance(it, BaseModel) else it
-            for it in obj
-        ]
-    return json.dumps(obj, ensure_ascii=False)
+        return obj.model_dump()
+    if isinstance(obj, list):
+        return [_to_serializable(it) for it in obj]
+    return obj
+
+def json_dump_model(obj) -> str:
+    """将对象（含 pydantic 模型/列表/嵌套列表）序列化为 JSON 字符串。"""
+    return json.dumps(_to_serializable(obj), ensure_ascii=False)
 
 def json_load_model(text: str, model_type):
     """将 JSON 文本解析为指定 pydantic 模型。"""
@@ -386,14 +387,8 @@ def md_body(text: str) -> str:
 
 
 def write_yaml_model(fname: str, obj) -> None:
-    """将对象（含 pydantic 模型/列表）以 YAML 形式写入 fname。"""
-    if isinstance(obj, BaseModel):
-        obj = obj.dict()
-    elif isinstance(obj, list):
-        obj = [
-            it.dict() if isinstance(it, BaseModel) else it
-            for it in obj
-        ]
+    """将对象（含 pydantic 模型/列表/嵌套列表）以 YAML 形式写入 fname。"""
+    obj = _to_serializable(obj)
     os.makedirs(path.dirname(fname), exist_ok=True)
     with open(fname, 'w', encoding='utf8') as f:
         yaml.safe_dump(obj, f, allow_unicode=True, sort_keys=False)
