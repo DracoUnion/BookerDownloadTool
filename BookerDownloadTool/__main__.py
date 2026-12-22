@@ -106,6 +106,7 @@ def main():
     so.reg_subparser(subparsers)
 
     args = parser.parse_args()
+    setup_debug_logging(args)
     args.func(args)
 
 
