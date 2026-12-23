@@ -8,6 +8,7 @@ from . import (
     freembook, gh, hkrnws, kaggle, lightnovel, links, medium, pic, so, uqer,
     webarchive, weibo, whole_site, wenku, wenku_batch, wenku_fetch, wx, yuque,
     zhihu, zsxq, twitter, xhs,
+    feishu_video, xiaoeknow,
 )
 
 
@@ -104,6 +105,8 @@ def main():
     weibo.reg_subparser(subparsers)
     xhs.reg_subparser(subparsers)
     so.reg_subparser(subparsers)
+    feishu_video.reg_subparser(subparsers)
+    xiaoeknow.reg_subparser(subparsers)
 
     args = parser.parse_args()
     setup_debug_logging(args)
