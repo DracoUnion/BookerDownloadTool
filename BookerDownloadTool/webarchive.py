@@ -24,7 +24,7 @@ def url_dedup(li, args):
 
 def fetch_webarchive(args):
     proxy = {'https': args.proxy, 'http': args.proxy}
-    ofname = re.sub('\W', '_', args.host) + '_' + str(args.start) + '_' + str(args.end) + '.txt'
+    ofname = re.sub('\W', '_', args.oai_host) + '_' + str(args.start) + '_' + str(args.end) + '.txt'
     ofile = open(ofname, 'w', encoding='utf8')
     
     for i in range(args.start, args.end):
@@ -32,7 +32,7 @@ def fetch_webarchive(args):
         offset = (i - 1) * PAGE_SIZE
         url = (
             'https://web.archive.org/cdx/search/cdx' +
-            f'?url={args.host}/*&output=json' +
+            f'?url={args.oai_host}/*&output=json' +
             '&filter=statuscode:200&filter=mimetype:text/html' +
             f'&limit={PAGE_SIZE}&offset={offset}' +
             '&collapse=urlkey&fl=original'

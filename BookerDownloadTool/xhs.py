@@ -500,9 +500,9 @@ def xhs_search(args):
 
     with XhsClient(cookies, request_delay=args.delay) as client:
         for page in range(1, args.pages + 1):
-            print(f"[INFO] 搜索第 {page}/{args.pages} 页: {args.keyword}")
+            print(f"[INFO] 搜索第 {page}/{args.pages} 页: {args.oai_keyword}")
             notes = client.search_notes(
-                args.keyword, page, page_size=args.page_size,
+                args.oai_keyword, page, page_size=args.page_size,
                 sort=args.sort, note_type=args.note_type)
             if not notes:
                 print("[警告] 本页无结果，停止翻页")
@@ -513,7 +513,7 @@ def xhs_search(args):
                 detail = client.get_note_detail(n)
                 detailed.append(detail)
 
-            save_notes(client, detailed, outdir, args.keyword, no_img=args.no_img)
+            save_notes(client, detailed, outdir, args.oai_keyword, no_img=args.no_img)
 
 
 def reg_subparser(subparsers):

@@ -301,7 +301,7 @@ def wenku_fetch_handle(args):
         format='[%(asctime)s][%(name)s][%(levelname)s] %(message)s',
     )
     return wenku_fetch(
-        keyword=args.keyword,
+        keyword=args.oai_keyword,
         output=getattr(args, 'output', '') or '',
         pages=getattr(args, 'pages', 1),
         page_size=getattr(args, 'page_size', 10),

@@ -136,7 +136,7 @@ def download_dz(args):
     config['colors'] = 256
     config['imgSrc'] = ['zoomfile', 'src']
     tid, cookie = args.tid, args.cookie
-    host = args.host
+    host = args.oai_host
     odir = args.out
     load_exi_list(args)
     try: os.mkdir(odir)
@@ -248,7 +248,7 @@ def batch_dz(args):
         host, t, *_ = l.split('\t')
         args = copy.deepcopy(args)
         args.tid = t
-        args.host = host
+        args.oai_host = host
         h = pool.submit(download_dz_safe, args)
         hdls.append(h)
     for h in hdls: h.result()
@@ -256,7 +256,7 @@ def batch_dz(args):
      
 def fetch_dz(args):
     fname, fid, st, ed = args.fname, args.fid, args.start, args.end
-    host = args.host
+    host = args.oai_host
     f = open(fname, 'a', encoding='utf-8')
     hdrs = default_hdrs.copy()
     hdrs['Cookie'] = args.cookie

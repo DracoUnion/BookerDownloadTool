@@ -17,7 +17,7 @@ def get_links(html, dt):
     return links
 
 def fetch_medium(args):
-    host, st, ed = args.host, args.start, args.end
+    host, st, ed = args.oai_host, args.start, args.end
     proxy = {'https': args.proxy, 'http': args.proxy}
     ofname = re.sub(r'\W', '_', host) + '_' + st + '_' + ed + '.txt'
     stdt = datetime(int(st[:4]), int(st[4:6]), int(st[6:8]))
